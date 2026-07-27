@@ -28,7 +28,7 @@ jobs:
 
       # IMPORTANT: replace <repo-name> with your actual GitHub repository name
       # (skip --base-href entirely if deploying to a <username>.github.io user site).
-      - run: flutter build web --release --base-href "/<repo-name>/"
+      - run: flutter build web --release --base-href "/myprofile/"
 
       - uses: actions/upload-pages-artifact@v3
         with:
