@@ -1,0 +1,43 @@
+name: marzook_portfolio
+description: "Premium personal portfolio for Marzook — Senior Mobile Application Developer"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Fonts & design
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  lottie: ^3.1.2
+
+  # Navigation & layout
+  go_router: ^14.2.7
+  responsive_framework: ^1.5.1
+
+  # Utilities
+  url_launcher: ^6.3.0
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/resume.pdf
+    - assets/lottie/
+
+  # Uncomment and add font files if using custom fonts instead of google_fonts
+  # fonts:
+  #   - family: Sora
+  #     fonts:
+  #       - asset: assets/fonts/Sora-Regular.ttf
