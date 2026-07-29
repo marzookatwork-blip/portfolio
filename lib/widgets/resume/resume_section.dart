@@ -12,7 +12,7 @@ class ResumeSection extends StatelessWidget {
   const ResumeSection({required this.sectionKey, super.key});
 
   Future<void> _download() async {
-    final uri = Uri.parse('${Uri.base}${AppConstants.resumeAssetPath}');
+    final uri = Uri.parse('${Uri.base}assets/${AppConstants.resumeAssetPath}');
     if (await canLaunchUrl(uri)) await launchUrl(uri, webOnlyWindowName: '_blank');
   }
 

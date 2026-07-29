@@ -16,9 +16,9 @@ class AppConstants {
       'native Android/iOS development, API integration, and application performance optimization.';
 
   // Contact & socials
-  static const String email = 'marzook@example.com';
+  static const String email = 'Marzook@gmail.com';
   static const String linkedInUrl = 'https://linkedin.com/in/marzook';
-  static const String githubUrl = 'https://github.com/marzook';
+  static const String githubUrl = 'https://github.com/marsookv';
   static const String location = 'Dubai, United Arab Emirates';
   static const String resumeAssetPath = 'assets/resume.pdf';
 
