@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
 import '../../models/project_model.dart';
 import '../common/glass_card.dart';
+import '../common/responsive_grid.dart';
 import '../common/section_wrapper.dart';
 import '../common/skill_badge.dart';
 
@@ -14,7 +15,8 @@ class ProjectsSection extends StatelessWidget {
 
   Future<void> _launch(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) await launchUrl(uri, webOnlyWindowName: '_blank');
+    if (await canLaunchUrl(uri))
+      await launchUrl(uri, webOnlyWindowName: '_blank');
   }
 
   @override
@@ -25,32 +27,29 @@ class ProjectsSection extends StatelessWidget {
     return SectionWrapper(
       sectionKey: sectionKey,
       child: Column(
-        crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        crossAxisAlignment:
+            isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           SectionHeading(
             eyebrow: 'Projects',
             title: 'Selected work',
             subtitle: 'A sample of shipped mobile and web applications.',
-            alignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            alignment:
+                isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
           ),
           const SizedBox(height: 40),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: ProjectItem.all.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-              childAspectRatio: context.responsive(mobile: 0.95, tablet: 0.85, desktop: 0.82),
-            ),
-            itemBuilder: (context, index) {
-              final project = ProjectItem.all[index];
-              return _ProjectCard(project: project, onLaunch: _launch)
-                  .animate()
-                  .fadeIn(delay: (index * 100).ms, duration: 500.ms)
-                  .slideY(begin: 0.15, end: 0);
-            },
+          ResponsiveGrid(
+            columns: columns,
+            children: [
+              for (int index = 0; index < ProjectItem.all.length; index++)
+                _ProjectCard(
+                  project: ProjectItem.all[index],
+                  onLaunch: _launch,
+                )
+                    .animate()
+                    .fadeIn(delay: (index * 100).ms, duration: 500.ms)
+                    .slideY(begin: 0.15, end: 0),
+            ],
           ),
         ],
       ),
@@ -73,6 +72,7 @@ class _ProjectCard extends StatelessWidget {
       hoverGlow: true,
       padding: const EdgeInsets.all(0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Project preview / mockup placeholder
@@ -81,14 +81,17 @@ class _ProjectCard extends StatelessWidget {
             width: double.infinity,
             decoration: const BoxDecoration(
               gradient: AppColors.primaryGradient,
-              borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20), topRight: Radius.circular(20)),
             ),
             alignment: Alignment.center,
-            child: const Icon(Icons.phone_android_rounded, size: 48, color: Colors.white70),
+            child: const Icon(Icons.phone_android_rounded,
+                size: 48, color: Colors.white70),
           ),
           Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(project.name, style: theme.textTheme.titleLarge),
@@ -103,10 +106,15 @@ class _ProjectCard extends StatelessWidget {
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
-                  children: [for (final tech in project.technologies) SkillBadge(label: tech)],
+                  children: [
+                    for (final tech in project.technologies)
+                      SkillBadge(label: tech)
+                  ],
                 ),
                 const SizedBox(height: 20),
-                Row(
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
                   children: [
                     if (project.githubUrl != null)
                       TextButton.icon(
@@ -120,7 +128,18 @@ class _ProjectCard extends StatelessWidget {
                         icon: const Icon(Icons.lock_outline_rounded, size: 16),
                         label: const Text('Private'),
                       ),
-                    const SizedBox(width: 4),
+                    if (project.appStoreUrl != null)
+                      TextButton.icon(
+                        onPressed: () => onLaunch(project.appStoreUrl!),
+                        icon: const Icon(Icons.apple_rounded, size: 18),
+                        label: const Text('iOS'),
+                      ),
+                    if (project.playStoreUrl != null)
+                      TextButton.icon(
+                        onPressed: () => onLaunch(project.playStoreUrl!),
+                        icon: const Icon(Icons.android_rounded, size: 18),
+                        label: const Text('Android'),
+                      ),
                     if (project.demoUrl != null)
                       TextButton.icon(
                         onPressed: () => onLaunch(project.demoUrl!),

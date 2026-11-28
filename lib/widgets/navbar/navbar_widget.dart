@@ -26,23 +26,25 @@ class NavbarWidget extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
-    final isMobile = Responsive.isMobile(context);
+    final showFullNavigation = MediaQuery.sizeOf(context).width >= 900;
 
     return ClipRRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           height: preferredSize.height,
-          padding: EdgeInsets.symmetric(horizontal: Responsive.pagePadding(context)),
+          padding:
+              EdgeInsets.symmetric(horizontal: Responsive.pagePadding(context)),
           decoration: BoxDecoration(
             color: AppColors.background(brightness).withOpacity(0.72),
-            border: Border(bottom: BorderSide(color: AppColors.borderColor(brightness))),
+            border: Border(
+                bottom: BorderSide(color: AppColors.borderColor(brightness))),
           ),
           child: Row(
             children: [
               _Logo(brightness: brightness),
               const Spacer(),
-              if (!isMobile) ...[
+              if (showFullNavigation) ...[
                 for (int i = 0; i < AppConstants.navSections.length; i++)
                   _NavLink(
                     label: AppConstants.navSections[i],
@@ -52,7 +54,7 @@ class NavbarWidget extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(width: 8),
               ],
               _ThemeToggle(controller: themeController),
-              if (isMobile) ...[
+              if (!showFullNavigation) ...[
                 const SizedBox(width: 4),
                 Builder(
                   builder: (ctx) => IconButton(
@@ -79,7 +81,8 @@ class _Logo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ShaderMask(
-          shaderCallback: (bounds) => AppColors.primaryGradient.createShader(bounds),
+          shaderCallback: (bounds) =>
+              AppColors.primaryGradient.createShader(bounds),
           child: Text(
             AppConstants.name,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -93,7 +96,8 @@ class _Logo extends StatelessWidget {
           margin: const EdgeInsets.only(left: 2),
           width: 6,
           height: 6,
-          decoration: const BoxDecoration(color: AppColors.secondary, shape: BoxShape.circle),
+          decoration: const BoxDecoration(
+              color: AppColors.secondary, shape: BoxShape.circle),
         ),
       ],
     );
@@ -105,7 +109,8 @@ class _NavLink extends StatefulWidget {
   final bool active;
   final VoidCallback onTap;
 
-  const _NavLink({required this.label, required this.active, required this.onTap});
+  const _NavLink(
+      {required this.label, required this.active, required this.onTap});
 
   @override
   State<_NavLink> createState() => _NavLinkState();
@@ -153,9 +158,13 @@ class _ThemeToggle extends StatelessWidget {
       animation: controller,
       builder: (context, _) {
         return IconButton(
-          tooltip: controller.isDark ? 'Switch to light theme' : 'Switch to dark theme',
+          tooltip: controller.isDark
+              ? 'Switch to light theme'
+              : 'Switch to dark theme',
           onPressed: controller.toggle,
-          icon: Icon(controller.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+          icon: Icon(controller.isDark
+              ? Icons.light_mode_rounded
+              : Icons.dark_mode_rounded),
         );
       },
     );
@@ -167,7 +176,8 @@ class NavDrawer extends StatelessWidget {
   final void Function(int index) onNavTap;
   final int activeIndex;
 
-  const NavDrawer({required this.onNavTap, required this.activeIndex, super.key});
+  const NavDrawer(
+      {required this.onNavTap, required this.activeIndex, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +193,8 @@ class NavDrawer extends StatelessWidget {
                 title: Text(
                   AppConstants.navSections[i],
                   style: TextStyle(
-                    fontWeight: activeIndex == i ? FontWeight.w700 : FontWeight.w500,
+                    fontWeight:
+                        activeIndex == i ? FontWeight.w700 : FontWeight.w500,
                     color: activeIndex == i
                         ? AppColors.primary
                         : AppColors.textPrimary(brightness),

@@ -47,12 +47,25 @@ class _TimelineItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final brightness = theme.brightness;
+    final isMobile = Responsive.isMobile(context);
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 32),
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Column(
+          if (!isLast)
+            Positioned(
+              left: 7,
+              top: 22,
+              bottom: -32,
+              child: Container(
+                width: 2,
+                color: AppColors.borderColor(brightness),
+              ),
+            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 width: 16,
@@ -65,100 +78,96 @@ class _TimelineItem extends StatelessWidget {
                   border: Border.all(color: AppColors.primary, width: 2),
                 ),
               ),
-              if (!isLast)
-                Expanded(
-                  child: Container(
-                    width: 2,
-                    margin: const EdgeInsets.symmetric(vertical: 4),
-                    color: AppColors.borderColor(brightness),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(width: 24),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 32),
-              child: GlassCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
-                        Text(item.position, style: theme.textTheme.titleLarge),
-                        if (item.isCurrent)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: AppColors.secondary.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              'CURRENT',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: AppColors.secondary,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1,
+              SizedBox(width: isMobile ? 12 : 24),
+              Expanded(
+                child: GlassCard(
+                  padding: EdgeInsets.all(isMobile ? 16 : 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          Text(item.position, style: theme.textTheme.titleLarge),
+                          if (item.isCurrent)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: AppColors.secondary.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(20),
                               ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      item.company,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item.duration,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textMuted(brightness),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    for (final resp in item.responsibilities)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 7),
-                              child: Container(
-                                width: 5,
-                                height: 5,
-                                decoration: BoxDecoration(
+                              child: Text(
+                                'CURRENT',
+                                style: theme.textTheme.bodySmall?.copyWith(
                                   color: AppColors.secondary,
-                                  borderRadius: BorderRadius.circular(3),
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(resp, style: theme.textTheme.bodyMedium),
-                            ),
-                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        item.company,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    if (item.technologies.isNotEmpty) ...[
-                      const SizedBox(height: 16),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [for (final tech in item.technologies) SkillBadge(label: tech)],
+                      const SizedBox(height: 4),
+                      Text(
+                        item.duration,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.textMuted(brightness),
+                        ),
                       ),
+                      const SizedBox(height: 16),
+                      for (final resp in item.responsibilities)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 7),
+                                child: Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.secondary,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child:
+                                    Text(resp, style: theme.textTheme.bodyMedium),
+                              ),
+                            ],
+                          ),
+                        ),
+                      if (item.technologies.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final tech in item.technologies)
+                              SkillBadge(label: tech),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ],
       ),

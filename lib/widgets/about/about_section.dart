@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/responsive.dart';
 import '../common/glass_card.dart';
+import '../common/responsive_grid.dart';
 import '../common/section_wrapper.dart';
 
 class AboutSection extends StatelessWidget {
@@ -37,41 +38,38 @@ class AboutSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 48),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: AppConstants.aboutStats.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-              childAspectRatio: isMobile ? 1.3 : 1.5,
-            ),
-            itemBuilder: (context, index) {
-              final stat = AppConstants.aboutStats[index];
-              return GlassCard(
-                hoverGlow: true,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      stat['value']!,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: theme.colorScheme.primary,
+          ResponsiveGrid(
+            columns: columns,
+            children: [
+              for (int index = 0;
+                  index < AppConstants.aboutStats.length;
+                  index++)
+                GlassCard(
+                  hoverGlow: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        AppConstants.aboutStats[index]['value']!,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: theme.colorScheme.primary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      stat['label']!,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ).animate().fadeIn(delay: (index * 100).ms, duration: 500.ms).slideY(begin: 0.2, end: 0);
-            },
+                      const SizedBox(height: 8),
+                      Text(
+                        AppConstants.aboutStats[index]['label']!,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                )
+                    .animate()
+                    .fadeIn(delay: (index * 100).ms, duration: 500.ms)
+                    .slideY(begin: 0.2, end: 0),
+            ],
           ),
         ],
       ),

@@ -12,11 +12,13 @@ class HeroSection extends StatelessWidget {
   final Key sectionKey;
   final VoidCallback onViewProjects;
 
-  const HeroSection({required this.sectionKey, required this.onViewProjects, super.key});
+  const HeroSection(
+      {required this.sectionKey, required this.onViewProjects, super.key});
 
   Future<void> _launch(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) await launchUrl(uri, webOnlyWindowName: '_blank');
+    if (await canLaunchUrl(uri))
+      await launchUrl(uri, webOnlyWindowName: '_blank');
   }
 
   @override
@@ -33,15 +35,17 @@ class HeroSection extends StatelessWidget {
         children: [
           Positioned.fill(child: IgnorePointer(child: _BackgroundGlow())),
           isDesktop
-              ? IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(flex: 6, child: _HeroText(onViewProjects: onViewProjects, launch: _launch)),
-                      const SizedBox(width: 48),
-                      const Expanded(flex: 5, child: Center(child: PhoneMockup())),
-                    ],
-                  ),
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                        flex: 6,
+                        child: _HeroText(
+                            onViewProjects: onViewProjects, launch: _launch)),
+                    const SizedBox(width: 48),
+                    const Expanded(
+                        flex: 5, child: Center(child: PhoneMockup())),
+                  ],
                 )
               : Column(
                   children: [
@@ -76,51 +80,40 @@ class _HeroText extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isMobile = Responsive.isMobile(context);
-    final crossAlign = isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final crossAlign =
+        isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start;
     final textAlign = isMobile ? TextAlign.center : TextAlign.start;
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: crossAlign,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.12),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: AppColors.primary.withOpacity(0.3)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(color: AppColors.secondary, shape: BoxShape.circle),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Available for new opportunities',
-                style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.3, end: 0),
-        const SizedBox(height: 28),
         Text(
           'Hi, I\'m ${AppConstants.name}',
           textAlign: textAlign,
-          style: (isMobile ? theme.textTheme.displaySmall : theme.textTheme.displayLarge),
-        ).animate().fadeIn(delay: 100.ms, duration: 600.ms).slideY(begin: 0.3, end: 0),
+          style: (isMobile
+              ? theme.textTheme.displaySmall
+              : theme.textTheme.displayLarge),
+        )
+            .animate()
+            .fadeIn(delay: 100.ms, duration: 600.ms)
+            .slideY(begin: 0.3, end: 0),
         const SizedBox(height: 8),
         ShaderMask(
-          shaderCallback: (bounds) => AppColors.primaryGradient.createShader(bounds),
+          shaderCallback: (bounds) =>
+              AppColors.primaryGradient.createShader(bounds),
           child: Text(
             AppConstants.title,
             textAlign: textAlign,
-            style: (isMobile ? theme.textTheme.headlineMedium : theme.textTheme.headlineLarge)
+            style: (isMobile
+                    ? theme.textTheme.headlineMedium
+                    : theme.textTheme.headlineLarge)
                 ?.copyWith(color: Colors.white),
           ),
-        ).animate().fadeIn(delay: 200.ms, duration: 600.ms).slideY(begin: 0.3, end: 0),
+        )
+            .animate()
+            .fadeIn(delay: 200.ms, duration: 600.ms)
+            .slideY(begin: 0.3, end: 0),
         const SizedBox(height: 24),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
@@ -138,7 +131,8 @@ class _HeroText extends StatelessWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            for (final badge in AppConstants.heroBadges) SkillBadge(label: badge),
+            for (final badge in AppConstants.heroBadges)
+              SkillBadge(label: badge),
           ],
         ).animate().fadeIn(delay: 400.ms, duration: 600.ms),
         const SizedBox(height: 36),
@@ -148,7 +142,8 @@ class _HeroText extends StatelessWidget {
           runSpacing: 16,
           children: [
             ElevatedButton.icon(
-              onPressed: () => launch('${Uri.base}${AppConstants.resumeAssetPath}'),
+              onPressed: () =>
+                  launch('${Uri.base}${AppConstants.resumeAssetPath}'),
               icon: const Icon(Icons.download_rounded, size: 18),
               label: const Text('Download CV'),
             ),
@@ -164,9 +159,15 @@ class _HeroText extends StatelessWidget {
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           spacing: 16,
           children: [
-            _SocialIcon(icon: Icons.link_rounded, onTap: () => launch(AppConstants.linkedInUrl)),
-            _SocialIcon(icon: Icons.code_rounded, onTap: () => launch(AppConstants.githubUrl)),
-            _SocialIcon(icon: Icons.email_rounded, onTap: () => launch('mailto:${AppConstants.email}')),
+            _SocialIcon(
+                icon: Icons.link_rounded,
+                onTap: () => launch(AppConstants.linkedInUrl)),
+            _SocialIcon(
+                icon: Icons.code_rounded,
+                onTap: () => launch(AppConstants.githubUrl)),
+            _SocialIcon(
+                icon: Icons.email_rounded,
+                onTap: () => launch('mailto:${AppConstants.email}')),
           ],
         ).animate().fadeIn(delay: 600.ms, duration: 600.ms),
       ],
@@ -201,10 +202,12 @@ class _SocialIconState extends State<_SocialIcon> {
           height: 44,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: _hovering ? AppColors.primary : AppColors.glassFill(brightness),
+            color:
+                _hovering ? AppColors.primary : AppColors.glassFill(brightness),
             border: Border.all(color: AppColors.borderColor(brightness)),
           ),
-          child: Icon(widget.icon, size: 20, color: AppColors.textPrimary(brightness)),
+          child: Icon(widget.icon,
+              size: 20, color: AppColors.textPrimary(brightness)),
         ),
       ),
     );
